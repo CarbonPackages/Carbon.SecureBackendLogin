@@ -132,7 +132,9 @@ if (
 }
 $form = $retry->query('//form[.//input[@id="sbl-pair-code"]]')->item(0);
 $values = fields($retry, $form);
-$values[$field] = Totp::at($secret, time());
+$pairingTime = time();
+$pairingCode = Totp::at($secret, $pairingTime);
+$values[$field] = $pairingCode;
 fetchPage($client, url($base, $form->getAttribute('action')), $values);
 
 $account = fetchPage($client, $base . '/neos/user/secureLogin');
@@ -190,10 +192,100 @@ if (!($codeForm instanceof DOMElement) || !($signOut instanceof DOMElement)) {
         'The OTP challenge must render its code and sign-out forms.',
     );
 }
-fetchPage(
+$values = fields($challenge, $codeForm);
+$values['code'] = 'not-a-code';
+$retry = fetchPage(
+    $client,
+    url($base, $codeForm->getAttribute('action')),
+    $values,
+);
+if (
+    !str_contains($retry->document->textContent, 'That code is not right.') &&
+    !str_contains($retry->document->textContent, 'Dieser Code stimmt nicht.')
+) {
+    throw new RuntimeException('An invalid challenge code must be rejected.');
+}
+$codeForm = $retry->query('//form[.//input[@name="code"]]')->item(0);
+if (!($codeForm instanceof DOMElement)) {
+    throw new RuntimeException(
+        'The OTP challenge form is missing after retry.',
+    );
+}
+$values = fields($retry, $codeForm);
+$values['code'] = $pairingCode;
+$retry = fetchPage(
+    $client,
+    url($base, $codeForm->getAttribute('action')),
+    $values,
+);
+if (
+    !str_contains($retry->document->textContent, 'That code is not right.') &&
+    !str_contains($retry->document->textContent, 'Dieser Code stimmt nicht.')
+) {
+    throw new RuntimeException(
+        'The code used for pairing must not be reusable.',
+    );
+}
+$signOut = $retry
+    ->query('//form[contains(@action, "/neos/secure-login/sign-out")]')
+    ->item(0);
+if (!($signOut instanceof DOMElement)) {
+    throw new RuntimeException('The challenge sign-out form is missing.');
+}
+$loginPage = fetchPage(
     $client,
     url($base, $signOut->getAttribute('action')),
-    fields($challenge, $signOut),
+    fields($retry, $signOut),
 );
 
-echo "App pairing ($mode): invalid code retry, successful registration and OTP challenge rendering OK\n";
+$form = $loginPage->query('//form[@name="login"]')->item(0);
+if (!($form instanceof DOMElement)) {
+    throw new RuntimeException(
+        'The Neos login form is missing after sign-out.',
+    );
+}
+$login = fields($loginPage, $form);
+$login[
+    $loginPage
+        ->query('.//input[@id="username"]', $form)
+        ->item(0)
+        ->getAttribute('name')
+] = $username;
+$login[
+    $loginPage
+        ->query('.//input[@id="password"]', $form)
+        ->item(0)
+        ->getAttribute('name')
+] = $password;
+$challenge = fetchPage(
+    $client,
+    url($base, $form->getAttribute('action')),
+    $login,
+);
+$codeForm = $challenge->query('//form[.//input[@name="code"]]')->item(0);
+if (!($codeForm instanceof DOMElement)) {
+    throw new RuntimeException(
+        'The OTP challenge form is missing after sign-in.',
+    );
+}
+
+// Pairing spends its code; wait for the next time step before signing in.
+while (intdiv(time(), Totp::PERIOD) <= intdiv($pairingTime, Totp::PERIOD)) {
+    sleep(1);
+}
+$values = fields($challenge, $codeForm);
+$values['code'] = Totp::at($secret, time());
+fetchPage($client, url($base, $codeForm->getAttribute('action')), $values);
+$account = fetchPage($client, $base . '/neos/user/secureLogin');
+if ($account->query('//*[@id="removeApp_form"]')->length !== 1) {
+    throw new RuntimeException(
+        'A valid challenge code must unlock the account.',
+    );
+}
+$logout = $account->query('//form[contains(@action, "/neos/logout")]')->item(0);
+if (!($logout instanceof DOMElement)) {
+    throw new RuntimeException('The account sign-out form is missing.');
+}
+fetchPage($client, $base . '/neos/logout', fields($account, $logout));
+
+echo "App pairing ($mode): invalid codes, registration and OTP sign-in OK\n";
