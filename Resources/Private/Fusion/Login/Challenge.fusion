@@ -19,7 +19,7 @@ prototype(Carbon.SecureBackendLogin:Login.Challenge) < prototype(Neos.Fusion:Com
             <label for={props.id}>{I18n.translate('Carbon.SecureBackendLogin:Modules:pair.enterCode')}</label>
             <p class="sbl-hint" id="sbl-code-hint">{I18n.translate('Carbon.SecureBackendLogin:Modules:challenge.app.hint')}</p>
             <Neos.Fusion.Form:Input
-                field.name={props.fieldName}
+                field.name="code"
                 label={I18n.translate('Carbon.SecureBackendLogin:Modules:pair.enterCode')}
                 attributes.id={props.id}
                 attributes.class="sbl-code"
