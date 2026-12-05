@@ -1,0 +1,1 @@
+.sbl-or{color:alpha(from currentColor / .55);text-transform:uppercase;letter-spacing:.08em;align-items:center;gap:.75rem;margin:.75rem 0;font-size:12px;display:flex;&:before,&:after{content:"";background:alpha(from currentColor / .25);flex:1;height:1px}}

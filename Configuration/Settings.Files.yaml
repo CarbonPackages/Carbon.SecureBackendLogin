@@ -3,6 +3,7 @@ Carbon:
     loginFiles:
       stylesheets:
         - 'resource://Carbon.SecureBackendLogin/Public/Login.css'
+        - 'resource://Carbon.SecureBackendLogin/Public/Seperator.css'
         - 'resource://Carbon.SecureBackendLogin/Public/Shared.css'
         - 'resource://Carbon.SecureBackendLogin/Public/Main.svelte.css'
       javascript:
@@ -19,7 +20,7 @@ Neos:
       backendLoginForm:
         stylesheets:
           'Carbon.SecureBackendLogin.Svelte': 'resource://Carbon.SecureBackendLogin/Public/Main.svelte.css'
-          'Carbon.SecureBackendLogin.Login': 'resource://Carbon.SecureBackendLogin/Public/Login.css'
+          'Carbon.SecureBackendLogin.Login': 'resource://Carbon.SecureBackendLogin/Public/Seperator.css'
     modules:
       administration:
         submodules:
