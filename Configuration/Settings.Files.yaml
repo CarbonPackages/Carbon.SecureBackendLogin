@@ -42,5 +42,4 @@ Neos:
                 - 'resource://Carbon.SecureBackendLogin/Public/Shared.css'
                 - 'resource://Carbon.SecureBackendLogin/Public/Main.svelte.css'
               javaScripts:
-                - 'resource://Wwwision.Neos.ModuleComponents/Public/Scripts/module.js'
                 - 'resource://Carbon.SecureBackendLogin/Public/Main.js'
