@@ -36,21 +36,34 @@ function requestTranslations(
 }
 
 $catalogs = [];
+$expectedIds = [
+    'challenge.or',
+    'passkey.signIn',
+    'challenge.passkey.button',
+    'setup.passkey.button',
+    'account.passkey.add',
+    'passkey.waiting',
+    'passkey.unsupportedPrimary',
+    'passkey.unsupported',
+    'passkey.unsupportedSetup',
+    'error.generic',
+    'pair.copy',
+    'pair.copied',
+    'pair.copyFailed',
+];
+sort($expectedIds);
 foreach (
     ['de' => 'Mit Passkey anmelden', 'en' => 'Sign in with a passkey']
     as $language => $expected
 ) {
     [$body, $headers] = requestTranslations($uri, $language);
-    $payload = json_decode($body, true, flags: JSON_THROW_ON_ERROR);
-    $catalog = $payload['Carbon.SecureBackendLogin:Modules'] ?? [];
+    $catalog = json_decode($body, true, flags: JSON_THROW_ON_ERROR);
+    $actualIds = \is_array($catalog) ? array_keys($catalog) : [];
+    sort($actualIds);
     if (
-        array_keys($payload) !== ['Carbon.SecureBackendLogin:Modules'] ||
+        $actualIds !== $expectedIds ||
+        \count(array_filter($catalog, 'is_string')) !== \count($expectedIds) ||
         ($catalog['passkey.signIn'] ?? null) !== $expected ||
-        !isset(
-            $catalog['pair.copy'],
-            $catalog['pair.copied'],
-            $catalog['pair.copyFailed'],
-        ) ||
         !str_contains($headers, 'content-type: application/json') ||
         !str_contains($headers, 'content-language: ' . $language) ||
         !str_contains($headers, 'cache-control: no-store')

@@ -40,9 +40,7 @@ globalThis.fetch = async (url, options) => {
         ...cases.map(([, , id]) => id), 'challenge.or', 'passkey.waiting', 'error.generic',
         'passkey.unsupportedPrimary', 'passkey.unsupported', 'passkey.unsupportedSetup',
     ];
-    return Response.json({
-        'Carbon.SecureBackendLogin:Modules': Object.fromEntries(ids.map((id) => [id, `Translated ${id}`])),
-    });
+    return Response.json(Object.fromEntries(ids.map((id) => [id, `Translated ${id}`])));
 };
 const translate = await loadTranslations(configuration);
 
@@ -60,6 +58,6 @@ for (const [props, text] of [
 assert.throws(() => translate('missing'), /Missing translation/);
 globalThis.fetch = async () => new Response('', { status: 503 });
 await assert.rejects(loadTranslations(configuration), /503/);
-globalThis.fetch = async () => Response.json({});
-await assert.rejects(loadTranslations(configuration), /Invalid translation response/);
+globalThis.fetch = async () => Response.json(null);
+await assert.rejects(loadTranslations(configuration), /Invalid translation catalog/);
 console.log('Passkey endpoint translations OK');
