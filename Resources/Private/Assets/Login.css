@@ -83,8 +83,14 @@
     text-shadow: 1px 1px 10px rgba(255, 255, 255, 0.5);
 }
 
-.neos.neos .sbl-setup-box {
-    width: 580px;
+.neos.neos {
+    & .sbl-login-box {
+        width: 440px;
+    }
+
+   & .sbl-login-box--wide {
+        width: 580px;
+    }
 }
 
 .sbl-method {
@@ -97,8 +103,22 @@
 }
 
 .sbl-or {
-    margin-top: 1.5rem;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.75rem 0;
+    color: alpha(from currentColor / 0.55);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: alpha(from currentColor / 0.25);
+    }
 }
 
 .sbl-hint {

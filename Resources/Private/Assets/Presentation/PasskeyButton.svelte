@@ -37,7 +37,7 @@
 </script>
 
 {#if seperator}
-    <div class="seperator" aria-hidden="true">
+    <div class="sbl-or">
         <span>{labels.seperator}</span>
     </div>
 {/if}
@@ -69,24 +69,6 @@
         color: #fff;
     }
 
-    .seperator {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        margin: 0.75rem 0;
-        color: rgba(255, 255, 255, 0.55);
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-
-        &::before,
-        &::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.25);
-        }
-    }
     .button {
         width: 100%;
         display: flex;

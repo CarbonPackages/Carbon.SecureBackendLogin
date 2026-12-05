@@ -60,6 +60,10 @@
   text-align: left;
 }
 
+.sbl-text-balance {
+    text-wrap: balance;
+}
+
 [hidden] {
   pointer-events: none !important;
   visibility: hidden !important;

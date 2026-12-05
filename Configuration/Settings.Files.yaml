@@ -19,6 +19,7 @@ Neos:
       backendLoginForm:
         stylesheets:
           'Carbon.SecureBackendLogin.Svelte': 'resource://Carbon.SecureBackendLogin/Public/Main.svelte.css'
+          'Carbon.SecureBackendLogin.Login': 'resource://Carbon.SecureBackendLogin/Public/Login.css'
     modules:
       administration:
         submodules:

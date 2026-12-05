@@ -69,7 +69,7 @@ prototype(Carbon.SecureBackendLogin:Login.Page) < prototype(Neos.Fusion:Componen
                 <body class={['neos', private.backgroundUri ? 'neos--bg' : null]}>
                     <div class="neos-modal-centered">
                         <main class="neos-login-main">
-                            <div class={['neos-login-box', 'sbl-login-box', props.wide ? 'sbl-setup-box' : null, private.backgroundUri ? 'background-image-active' : null]}>
+                            <div class={['neos-login-box', BEM.modifier('sbl-login-box', props.wide && 'wide'), private.backgroundUri ? 'background-image-active' : null]}>
                                 <figure class="neos-login-box-logo" @if.logo={private.logoImageUri}>
                                     <img class="neos-login-box-logo-resource" src={private.logoImageUri} width="200" height="200" alt="" />
                                 </figure>
