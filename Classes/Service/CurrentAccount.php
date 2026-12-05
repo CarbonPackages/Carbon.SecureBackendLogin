@@ -18,28 +18,18 @@ use Neos\Neos\Service\ImpersonateService;
  * security context then holds the other user's account, but the one who typed a password and
  * answered a second factor is still the administrator. Asking the impersonated user's second
  * factor instead would lock the administrator out of the very feature they are using.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class CurrentAccount
 {
-    /**
-     * @Flow\Inject
-     * @var SecurityContext
-     */
-    protected $securityContext;
+    #[Flow\Inject]
+    protected SecurityContext $securityContext;
 
-    /**
-     * @Flow\Inject
-     * @var Settings
-     */
-    protected $settings;
+    #[Flow\Inject]
+    protected Settings $settings;
 
-    /**
-     * @Flow\Inject
-     * @var ObjectManagerInterface
-     */
-    protected $objectManager;
+    #[Flow\Inject]
+    protected ObjectManagerInterface $objectManager;
 
     public function get(): ?Account
     {

@@ -20,9 +20,8 @@ use Neos\Flow\Session\SessionManagerInterface;
  *
  * Adapted from calmfox/neos-two-factor-package (MIT); extended so a WebAuthn challenge can be
  * remembered before anybody is signed in, for the passwordless sign-in from the login page.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class SecondFactorSession
 {
     private const KEY = 'Carbon_SecureBackendLogin';
@@ -30,17 +29,11 @@ class SecondFactorSession
     /** Seconds a half-finished app pairing is kept: long enough to find the phone, not longer. */
     private const PENDING_SECRET_LIFETIME = 900;
 
-    /**
-     * @Flow\Inject
-     * @var SessionManagerInterface
-     */
-    protected $sessionManager;
+    #[Flow\Inject]
+    protected SessionManagerInterface $sessionManager;
 
-    /**
-     * @Flow\Inject
-     * @var PersistenceManagerInterface
-     */
-    protected $persistenceManager;
+    #[Flow\Inject]
+    protected PersistenceManagerInterface $persistenceManager;
 
     /**
      * The second factor was answered. The session gets a new id as well: the session now

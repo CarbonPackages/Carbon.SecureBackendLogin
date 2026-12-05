@@ -12,10 +12,9 @@ use Neos\Flow\Security\Account;
 /**
  * Adapted from calmfox/neos-two-factor-package (MIT).
  *
- * @Flow\Scope("singleton")
- *
  * @method SecondFactor|null findOneByAccount(Account $account)
  */
+#[Flow\Scope('singleton')]
 class SecondFactorRepository extends Repository
 {
     /** The account's record, or a new empty one that is only stored once something is paired. */

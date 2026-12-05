@@ -14,16 +14,12 @@ use Neos\Flow\ResourceManagement\ResourceManager;
  * After an update the page would arrive with new markup and yesterday's stylesheet: a sign-in
  * step that looks broken exactly when people are least patient. The fingerprint changes with
  * the file, so the browser fetches the new one and keeps it for as long as it likes after that.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class Assets
 {
-    /**
-     * @Flow\Inject
-     * @var ResourceManager
-     */
-    protected $resourceManager;
+    #[Flow\Inject]
+    protected ResourceManager $resourceManager;
 
     /** @param string $path below Resources/Public, e.g. "Styles/Page.css" */
     public function uri(string $path): string

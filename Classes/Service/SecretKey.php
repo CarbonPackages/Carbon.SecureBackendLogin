@@ -17,18 +17,14 @@ use Neos\Flow\Security\Cryptography\HashService;
  * encryption key makes the stored secrets unreadable, and those users pair their app again.
  *
  * Adapted from calmfox/neos-two-factor-package (MIT).
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class SecretKey
 {
     private const PURPOSE = 'Carbon.SecureBackendLogin: authenticator app secrets';
 
-    /**
-     * @Flow\Inject
-     * @var HashService
-     */
-    protected $hashService;
+    #[Flow\Inject]
+    protected HashService $hashService;
 
     private ?string $key = null;
 

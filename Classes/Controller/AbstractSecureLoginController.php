@@ -76,7 +76,7 @@ abstract class AbstractSecureLoginController extends ActionController
 
     /** @var array<string,mixed> */
     #[Flow\InjectConfiguration('userInterface.backendLoginForm', 'Neos.Neos')]
-    protected $loginForm = [];
+    protected array $loginForm = [];
 
     /** A CSRF token for the page's script, which posts JSON. */
     protected function csrfToken(): string

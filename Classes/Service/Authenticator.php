@@ -14,34 +14,21 @@ use Neos\Flow\Persistence\PersistenceManagerInterface;
 /**
  * The authenticator-app side. The secret is kept sealed and opened only for the moment a code
  * is checked; it is never handed to a caller.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class Authenticator
 {
-    /**
-     * @Flow\Inject
-     * @var SecretKey
-     */
-    protected $secretKey;
+    #[Flow\Inject]
+    protected SecretKey $secretKey;
 
-    /**
-     * @Flow\Inject
-     * @var Settings
-     */
-    protected $settings;
+    #[Flow\Inject]
+    protected Settings $settings;
 
-    /**
-     * @Flow\Inject
-     * @var EntityManagerInterface
-     */
-    protected $entityManager;
+    #[Flow\Inject]
+    protected EntityManagerInterface $entityManager;
 
-    /**
-     * @Flow\Inject
-     * @var PersistenceManagerInterface
-     */
-    protected $persistenceManager;
+    #[Flow\Inject]
+    protected PersistenceManagerInterface $persistenceManager;
 
     public function newSecret(): string
     {

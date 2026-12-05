@@ -13,34 +13,21 @@ use Neos\Flow\Security\Account;
 /**
  * What still has to happen before this account may use the backend: pairing a second factor,
  * answering one, or nothing. The middleware, the controllers and the templates all ask here.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class Guard
 {
-    /**
-     * @Flow\Inject
-     * @var Settings
-     */
-    protected $settings;
+    #[Flow\Inject]
+    protected Settings $settings;
 
-    /**
-     * @Flow\Inject
-     * @var SecondFactorRepository
-     */
-    protected $repository;
+    #[Flow\Inject]
+    protected SecondFactorRepository $repository;
 
-    /**
-     * @Flow\Inject
-     * @var Authenticator
-     */
-    protected $authenticator;
+    #[Flow\Inject]
+    protected Authenticator $authenticator;
 
-    /**
-     * @Flow\Inject
-     * @var SecondFactorSession
-     */
-    protected $session;
+    #[Flow\Inject]
+    protected SecondFactorSession $session;
 
     /** @return Policy::NOTHING|Policy::SET_UP|Policy::ANSWER */
     public function next(Account $account): string

@@ -14,34 +14,21 @@ use Neos\Flow\Session\SessionManagerInterface;
 /**
  * What an administrator can do to somebody else's second factor, from the backend or the
  * command line, in one place so that both do exactly the same.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class Management
 {
-    /**
-     * @Flow\Inject
-     * @var SecondFactorRepository
-     */
-    protected $repository;
+    #[Flow\Inject]
+    protected SecondFactorRepository $repository;
 
-    /**
-     * @Flow\Inject
-     * @var SessionManagerInterface
-     */
-    protected $sessionManager;
+    #[Flow\Inject]
+    protected SessionManagerInterface $sessionManager;
 
-    /**
-     * @Flow\Inject
-     * @var SecurityContext
-     */
-    protected $securityContext;
+    #[Flow\Inject]
+    protected SecurityContext $securityContext;
 
-    /**
-     * @Flow\Inject
-     * @var PersistenceManagerInterface
-     */
-    protected $persistenceManager;
+    #[Flow\Inject]
+    protected PersistenceManagerInterface $persistenceManager;
 
     /**
      * For a lost or replaced phone: everything paired is removed and a new device has to be

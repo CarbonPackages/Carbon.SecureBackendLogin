@@ -28,9 +28,8 @@ use Psr\Http\Message\ServerRequestInterface;
  *
  * Adapted from calmfox/neos-two-factor-package (MIT); the passwordless sign-in with
  * discoverable credentials is new.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class Ceremony
 {
     /** Seconds the browser waits for the gesture; Face ID is sometimes preceded by finding the phone. */
@@ -39,29 +38,17 @@ class Ceremony
     /** The counter the device reported in the last verified assertion. */
     private ?int $lastCounter = null;
 
-    /**
-     * @Flow\Inject
-     * @var Settings
-     */
-    protected $settings;
+    #[Flow\Inject]
+    protected Settings $settings;
 
-    /**
-     * @Flow\Inject
-     * @var SecondFactorSession
-     */
-    protected $session;
+    #[Flow\Inject]
+    protected SecondFactorSession $session;
 
-    /**
-     * @Flow\Inject
-     * @var SecondFactorRepository
-     */
-    protected $repository;
+    #[Flow\Inject]
+    protected SecondFactorRepository $repository;
 
-    /**
-     * @Flow\Inject
-     * @var PersistenceManagerInterface
-     */
-    protected $persistenceManager;
+    #[Flow\Inject]
+    protected PersistenceManagerInterface $persistenceManager;
 
     /** Whether this request can use passkeys at all: switched on, and over https or on localhost. */
     public function isAvailable(ServerRequestInterface $request): bool

@@ -14,28 +14,19 @@ use Neos\Flow\Persistence\PersistenceManagerInterface;
  * The package's settings, read in one place and with the defaults decided in one place.
  *
  * Adapted from calmfox/neos-two-factor-package (MIT).
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class Settings
 {
-    /**
-     * @Flow\InjectConfiguration(package="Carbon.SecureBackendLogin")
-     * @var array<string, mixed>
-     */
-    protected $settings = [];
+    /** @var array<string, mixed> */
+    #[Flow\InjectConfiguration(package: 'Carbon.SecureBackendLogin')]
+    protected array $settings = [];
 
-    /**
-     * @Flow\Inject
-     * @var PolicySettingRepository
-     */
-    protected $policySettingRepository;
+    #[Flow\Inject]
+    protected PolicySettingRepository $policySettingRepository;
 
-    /**
-     * @Flow\Inject
-     * @var PersistenceManagerInterface
-     */
-    protected $persistenceManager;
+    #[Flow\Inject]
+    protected PersistenceManagerInterface $persistenceManager;
 
     /**
      * The policy chosen in the backend, or the one from Settings.yaml until somebody chooses.

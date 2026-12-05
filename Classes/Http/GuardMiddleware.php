@@ -28,46 +28,27 @@ use Psr\Http\Server\RequestHandlerInterface;
  * not "did you just sign in" but "may this request go on": a session that never answered its
  * challenge is stopped on every request, including one opened from a bookmark hours later, and
  * including the frontend, where a backend session would otherwise show unpublished content.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class GuardMiddleware implements MiddlewareInterface
 {
-    /**
-     * @Flow\Inject
-     * @var CurrentAccount
-     */
-    protected $currentAccount;
+    #[Flow\Inject]
+    protected CurrentAccount $currentAccount;
 
-    /**
-     * @Flow\Inject
-     * @var Guard
-     */
-    protected $guard;
+    #[Flow\Inject]
+    protected Guard $guard;
 
-    /**
-     * @Flow\Inject
-     * @var SecondFactorSession
-     */
-    protected $session;
+    #[Flow\Inject]
+    protected SecondFactorSession $session;
 
-    /**
-     * @Flow\Inject
-     * @var BaseUriProvider
-     */
-    protected $baseUriProvider;
+    #[Flow\Inject]
+    protected BaseUriProvider $baseUriProvider;
 
-    /**
-     * @Flow\Inject
-     * @var ResponseFactoryInterface
-     */
-    protected $responseFactory;
+    #[Flow\Inject]
+    protected ResponseFactoryInterface $responseFactory;
 
-    /**
-     * @Flow\Inject
-     * @var StreamFactoryInterface
-     */
-    protected $streamFactory;
+    #[Flow\Inject]
+    protected StreamFactoryInterface $streamFactory;
 
     public function process(
         ServerRequestInterface $request,

@@ -20,9 +20,8 @@ use Psr\Http\Server\RequestHandlerInterface;
  * this is not an entry in Routes.yaml is explained there: in a project that keeps its own
  * Configuration/Routes.yaml, a package route lands behind Neos' catch-all and is never reached,
  * and for this package that would mean a user who cannot get past the password.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class RoutingMiddleware implements MiddlewareInterface
 {
     public function process(

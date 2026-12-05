@@ -10,9 +10,8 @@ use Neos\Flow\Persistence\Repository;
 
 /**
  * Adapted from calmfox/neos-two-factor-package (MIT).
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class PolicySettingRepository extends Repository
 {
     public function current(): ?PolicySetting

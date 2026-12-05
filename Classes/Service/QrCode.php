@@ -16,9 +16,8 @@ use Neos\Flow\Annotations as Flow;
  * SVG rather than PNG so it needs no image extension and stays sharp on any screen, and a data
  * URI rather than a file so the secret never becomes a URL that could be opened, cached by a
  * proxy or found in a log.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class QrCode
 {
     public function dataUri(string $content, int $size = 220): string

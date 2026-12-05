@@ -16,17 +16,13 @@ use Neos\Flow\Annotations as Flow;
  * There is at most one row; without it the policy from Settings.yaml applies.
  *
  * Adapted from calmfox/neos-two-factor-package (MIT).
- *
- * @Flow\Entity
- * @ORM\Table(name="carbon_securebackendlogin_policy")
  */
+#[Flow\Entity]
+#[ORM\Table(name: 'carbon_securebackendlogin_policy')]
 class PolicySetting
 {
-    /**
-     * @ORM\Column(length=16)
-     * @var string
-     */
-    protected $policy;
+    #[ORM\Column(length: 16)]
+    protected string $policy;
 
     public function __construct(string $policy)
     {

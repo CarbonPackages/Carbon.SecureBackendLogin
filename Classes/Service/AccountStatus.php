@@ -12,9 +12,8 @@ use Neos\Flow\Security\Account;
 /**
  * What an administrator sees about one account's second factor, the same in our overview and
  * on the user's page in Neos' own user management, so the two can never disagree.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class AccountStatus
 {
     #[Flow\Inject]

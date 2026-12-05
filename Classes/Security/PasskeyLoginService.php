@@ -27,40 +27,24 @@ use Neos\Flow\SignalSlot\Dispatcher;
  * started, tagged with the account (so an administrator's reset can end it), given a new id
  * against fixation, and the 'authenticatedToken' signal is sent so everything listening to
  * logins (including our own session state) hears this one too.
- *
- * @Flow\Scope("singleton")
  */
+#[Flow\Scope('singleton')]
 class PasskeyLoginService
 {
-    /**
-     * @Flow\Inject
-     * @var SecurityContext
-     */
-    protected $securityContext;
+    #[Flow\Inject]
+    protected SecurityContext $securityContext;
 
-    /**
-     * @Flow\Inject
-     * @var SessionManagerInterface
-     */
-    protected $sessionManager;
+    #[Flow\Inject]
+    protected SessionManagerInterface $sessionManager;
 
-    /**
-     * @Flow\Inject
-     * @var AccountRepository
-     */
-    protected $accountRepository;
+    #[Flow\Inject]
+    protected AccountRepository $accountRepository;
 
-    /**
-     * @Flow\Inject
-     * @var Settings
-     */
-    protected $settings;
+    #[Flow\Inject]
+    protected Settings $settings;
 
-    /**
-     * @Flow\Inject
-     * @var Dispatcher
-     */
-    protected $signalDispatcher;
+    #[Flow\Inject]
+    protected Dispatcher $signalDispatcher;
 
     /** Whether this account may sign in with a passkey at all. */
     public function mayAuthenticate(Account $account): bool
