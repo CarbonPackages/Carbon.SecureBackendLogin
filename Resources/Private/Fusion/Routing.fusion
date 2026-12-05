@@ -2,9 +2,10 @@
 Carbon.SecureBackendLogin.Module.AccountController.index = Carbon.SecureBackendLogin:Modules.User.SecureLogin
 Carbon.SecureBackendLogin.Module.UsersController.index = Carbon.SecureBackendLogin:Modules.Administration.SecureLogin
 
-// Login
+// Login Challenge
 Carbon.SecureBackendLogin.ChallengeController.index = Carbon.SecureBackendLogin:Login.Page {
     title = ${I18n.translate('Carbon.SecureBackendLogin:Modules:challenge.title')}
+    heading = ${I18n.translate('Carbon.SecureBackendLogin:Modules:challenge.title')}
     content = Carbon.SecureBackendLogin:Login.Challenge {
         name = ${name}
         hasApp = ${hasApp}
@@ -16,7 +17,7 @@ Carbon.SecureBackendLogin.ChallengeController.index = Carbon.SecureBackendLogin:
     }
 }
 
-// Setup
+// Login Setup
 Carbon.SecureBackendLogin.SetupController.index = Carbon.SecureBackendLogin:Login.Page {
     title = ${I18n.translate('Carbon.SecureBackendLogin:Modules:setup.title')}
     wide = true
