@@ -1,0 +1,61 @@
+prototype(Carbon.SecureBackendLogin:Login.Setup) < prototype(Neos.Fusion:Component) {
+    name = ${name}
+    method = ${method}
+    canChoose = ${canChoose}
+    passkeysAvailable = ${passkeysAvailable}
+    choosePasskeyUri = ${choosePasskeyUri}
+    chooseAppUri = ${chooseAppUri}
+    chooseUri = ${chooseUri}
+    pairAppUri = ${pairAppUri}
+    passkeyOptionsUri = ${passkeyOptionsUri}
+    passkeyUri = ${passkeyUri}
+    signOutUri = ${signOutUri}
+    qrCode = ${qrCode}
+    readableSecret = ${readableSecret}
+    accountLabel = ${accountLabel}
+
+    renderer = Neos.Fusion:Match {
+        @subject = ${props.method}
+        @default = afx`
+            <p class="sbl-text-shadow sbl-text-left">
+                {I18n.translate('hello.name', null, [String.htmlSpecialChars(props.name)], 'Modules', 'Carbon.SecureBackendLogin')} <br />
+                {I18n.translate('Carbon.SecureBackendLogin:Modules:setup.lead')}
+            </p>
+            <nav class="sbl-choices" aria-label={I18n.translate('Carbon.SecureBackendLogin:Modules:setup.title')}>
+                <a href={props.choosePasskeyUri} class="sbl-choice sbl-choice--passkey">
+                    <span class="sbl-badge">{I18n.translate('Carbon.SecureBackendLogin:Modules:method.recommended')}</span>
+                    <Carbon.SecureBackendLogin:Icon icon="passkey" class="sbl-choice-icon" />
+                    <span class="sbl-choice-body">
+                        <span class="sbl-choice-title">{I18n.translate('Carbon.SecureBackendLogin:Modules:method.passkey')}</span>
+                        <span class="sbl-choice-text">{I18n.translate('Carbon.SecureBackendLogin:Modules:setup.choice.passkey')}</span>
+                    </span>
+                    <svg class="sbl-choice-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href={props.chooseAppUri} class="sbl-choice sbl-choice--app">
+                    <Carbon.SecureBackendLogin:Icon icon="otp" class="sbl-choice-icon" />
+                    <span class="sbl-choice-body"><span class="sbl-choice-title">{I18n.translate('Carbon.SecureBackendLogin:Modules:method.app')}</span><span class="sbl-choice-text">{I18n.translate('Carbon.SecureBackendLogin:Modules:setup.choice.app')}</span></span>
+                    <svg class="sbl-choice-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </nav>
+            <Carbon.SecureBackendLogin:SignOut signOutUri={props.signOutUri} />
+        `
+        passkey = afx`
+            <p>{I18n.translate('Carbon.SecureBackendLogin:Modules:setup.passkey.lead')}</p>
+            <Carbon.SecureBackendLogin:PasskeyButton @if={props.passkeysAvailable} class="neos-button neos-button-primary sbl-wide" mode="register" optionsUri={props.passkeyOptionsUri} uri={props.passkeyUri} />
+            <p class="sbl-message sbl-message--error" @if={!props.passkeysAvailable}>{I18n.translate('Carbon.SecureBackendLogin:Modules:error.passkeysNeedHttps')}</p>
+            <Carbon.SecureBackendLogin:SignOut signOutUri={props.signOutUri} chooseUri={props.chooseUri} />
+        `
+        app = afx`
+            <Carbon.SecureBackendLogin:PairApp
+                qrCode={props.qrCode}
+                readableSecret={props.readableSecret}
+                accountLabel={props.accountLabel}
+                actionUri={props.pairAppUri}
+            />
+            <Carbon.SecureBackendLogin:SignOut
+                signOutUri={props.signOutUri}
+                chooseUri={props.canChoose ? props.chooseUri : false}
+            />
+        `
+    }
+}

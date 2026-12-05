@@ -1,0 +1,68 @@
+Neos:
+  Flow:
+    object:
+      # The core is plain PHP with value objects that create themselves
+      # (new self). Left to Flow, each class would be renamed and proxied, and
+      # "new self" would return the unproxied original, which no longer
+      # matches its own return type. Flow only knows a list of classes to
+      # include, hence "everything that is not the core".
+      includeClasses:
+        'Carbon.SecureBackendLogin':
+          - '^(?!Carbon\\SecureBackendLogin\\Core\\|Carbon\\SecureBackendLogin\\Passkey\\PasskeyException$)'
+
+    http:
+      middlewares:
+        # Right after Flow's router: our few addresses are answered by our own
+        # controllers whatever the project's Routes.yaml says. See
+        # Classes/Core/Http/Paths.php for why this is not a Routes.yaml entry.
+        'carbonSecureBackendLoginRoutes':
+          position: 'after routing'
+          middleware: 'Carbon\SecureBackendLogin\Http\RoutingMiddleware'
+        # After the security context knows the request, before anything is
+        # dispatched: a user who has typed only their password gets no further
+        # than the verification page.
+        'carbonSecureBackendLoginGuard':
+          position: 'after securityEntryPoint'
+          middleware: 'Carbon\SecureBackendLogin\Http\GuardMiddleware'
+
+    security:
+      authentication:
+        providers:
+          'Neos.Neos:Backend':
+            requestPatterns:
+              # Without this the backend session is not active on our pages:
+              # the verification page would not know who is verifying, and the
+              # passwordless sign-in could not authenticate the backend token.
+              'Carbon.SecureBackendLogin:Controllers':
+                pattern: 'ControllerObjectName'
+                patternOptions:
+                  controllerObjectNamePattern: 'Carbon\SecureBackendLogin\Controller\.*'
+
+  Neos:
+    modules:
+      administration:
+        submodules:
+          secureLogin:
+            label: 'Carbon.SecureBackendLogin:Modules:users.label'
+            controller: 'Carbon\SecureBackendLogin\Controller\Module\UsersController'
+            description: 'Carbon.SecureBackendLogin:Modules:users.description'
+            icon: 'fas fa-user-shield'
+            mainStylesheet: 'Lite'
+            privilegeTarget: 'Carbon.SecureBackendLogin:Module.Users'
+      user:
+        submodules:
+          secureLogin:
+            label: 'Carbon.SecureBackendLogin:Modules:account.label'
+            controller: 'Carbon\SecureBackendLogin\Controller\Module\AccountController'
+            description: 'Carbon.SecureBackendLogin:Modules:account.description'
+            icon: 'fas fa-key'
+            mainStylesheet: 'Lite'
+            privilegeTarget: 'Carbon.SecureBackendLogin:Module.Account'
+    userInterface:
+      translation:
+        # The menus of the content editor are drawn in the browser, from the
+        # translations Neos sends it (xliff.json). Only sources listed here
+        # are sent, so without this entry the menu shows the raw label ids.
+        autoInclude:
+          'Carbon.SecureBackendLogin':
+            - Modules

@@ -1,0 +1,10 @@
+prototype(Carbon.SecureBackendLogin:StatusBadge) < prototype(Neos.Fusion:Component) {
+    state = null
+    content = null
+    class = null
+    first = false
+
+    renderer = afx`
+        <span class={[BEM.modifier('sbl-label', [props.state, props.first && 'first']), props.class]}>{props.content}</span>
+    `
+}

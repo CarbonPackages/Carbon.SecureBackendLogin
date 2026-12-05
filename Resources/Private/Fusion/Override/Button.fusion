@@ -1,0 +1,9 @@
+prototype(NeosBE:Button) {
+    renderer.@context.content {
+        withIconAndNoContent {
+            @position = 'start'
+            condition = ${!String.isBlank(props.icon) && !props.content}
+            renderer = afx`<NeosBE:Icon icon={props.icon} />`
+        }
+    }
+}

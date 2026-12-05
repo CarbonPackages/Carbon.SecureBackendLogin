@@ -1,0 +1,10 @@
+prototype(Carbon.SecureBackendLogin:FlashMessages) < prototype(Neos.Fusion:Component) {
+    messages = ${flashMessages}
+    renderer = afx`
+        <Neos.Fusion:Loop items={Carbon.Array.check(props.messages, true)} itemName="message">
+            <p class={BEM.modifier('sbl-message', String.toLowerCase(message.severity))} role="alert">
+                {String.htmlSpecialChars(message)}
+            </p>
+        </Neos.Fusion:Loop>
+    `
+}

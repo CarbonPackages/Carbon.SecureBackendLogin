@@ -1,0 +1,146 @@
+prototype(Carbon.SecureBackendLogin:Modules.User.SecureLogin) < prototype(NeosBE:Module) {
+    translateContent = true
+    content.@if.set = ${!unavailable}
+    content = afx`
+        <Carbon.SecureBackendLogin:TranslationConfiguration />
+        <p class="sbl sbl--module">
+            LLL:account.lead
+        </p>
+        <section class="sbl sbl--module" @if={passkeysEnabled}>
+            <header>
+                <h2 class="sbl-flex sbl-items-center sbl-gap-4">
+                    <Carbon.SecureBackendLogin:Icon icon="passkey" class="sbl-size-1em" />
+                    LLL:method.passkey
+                    <Carbon.SecureBackendLogin:StatusBadge
+                        state={passkeys ? 'success' : 'info'}
+                        content={passkeys ? 'LLL:status.paired' : 'LLL:method.recommended'}
+                    />
+                </h2>
+            </header>
+            <p class="sbl-mt-full sbl-mb-full">LLL:account.passkeys.lead</p>
+            <NeosBE:Table @if={passkeys}>
+                <NeosBE:Table.Head>
+                    <NeosBE:Table.Row>
+                        <NeosBE:Table.Cell attributes.class="sbl-whitespace-nowrap">LLL:account.passkey.name</NeosBE:Table.Cell>
+                        <NeosBE:Table.Cell attributes.class="sbl-whitespace-nowrap">LLL:account.passkey.added</NeosBE:Table.Cell>
+                        <NeosBE:Table.Cell attributes.class="sbl-whitespace-nowrap">LLL:account.passkey.lastUsed</NeosBE:Table.Cell>
+                        <NeosBE:Table.Cell></NeosBE:Table.Cell>
+                    </NeosBE:Table.Row>
+                </NeosBE:Table.Head>
+                <NeosBE:Table.Body>
+                    <Neos.Fusion:Loop items={passkeys} itemName="passkey">
+                        <NeosBE:Table.Row>
+                            <NeosBE:Table.Cell attributes.class="neos-action" attributes.width="50%">
+                                <Neos.Fusion.Form:Form
+                                    form.target.action="renamePasskey"
+                                    form.target.arguments={{passkey: passkey.id}}
+                                    form.data={{name: passkey.name}}
+                                    attributes.class="sbl-flex neos-pull-left sbl-rename-passkey"
+                                >
+                                    <Neos.Fusion.Form:Input
+                                        field.name="name"
+                                        attributes.id={'sbl-rename-passkey-' + iterator.cycle}
+                                    />
+                                    <label
+                                        for={'sbl-rename-passkey-' + iterator.cycle}
+                                        class="neos-button neos-button-primary"
+                                    >
+                                        <NeosBE:Icon
+                                            icon="edit"
+                                            attributes.class="sbl-size-1em"
+                                        />&nbsp;&nbsp;
+                                        LLL:account.passkey.rename
+                                    </label>
+                                    <NeosBE:Button
+                                        isPrimary
+                                        attributes.hidden="hidden"
+                                        content="LLL:account.passkey.rename"
+                                    >
+                                        <NeosBE:Icon icon="floppy-disk" attributes.class="sbl-size-1em"/>&nbsp;&nbsp;
+                                        LLL:save
+                                        <kbd>⏎</kbd>
+                                    </NeosBE:Button>
+                                </Neos.Fusion.Form:Form>
+                            </NeosBE:Table.Cell>
+                            <NeosBE:Table.Cell attributes.class="sbl-whitespace-nowrap">
+                                <NeosBE:RelativeTime @if={passkey.createdAt} dateTime={passkey.createdAt} formatFallback="d.m.Y H:i" />
+                            </NeosBE:Table.Cell>
+                            <NeosBE:Table.Cell attributes.class="sbl-whitespace-nowrap">
+                                <NeosBE:RelativeTime @if={passkey.lastUsedAt} dateTime={passkey.lastUsedAt} formatFallback="d.m.Y H:i" />
+                                {passkey.lastUsedAt ? '' : 'LLL:account.passkey.never'}
+                            </NeosBE:Table.Cell>
+                            <NeosBE:Table.Cell attributes.class="sbl-whitespace-nowrap neos-action">
+                                <div class="neos-pull-right">
+                                    <NeosBE:Button
+                                        modal={'remove-' + passkey.id}
+                                        icon="trash"
+                                        attributes.title="LLL:account.passkey.remove"
+                                        attributes.aria-label="LLL:account.passkey.remove"
+                                        isDangerous
+                                    />
+                                </div>
+                            </NeosBE:Table.Cell>
+                        </NeosBE:Table.Row>
+                    </Neos.Fusion:Loop>
+                </NeosBE:Table.Body>
+            </NeosBE:Table>
+            <Neos.Fusion:Loop @if={passkeys} items={passkeys} itemName="passkey">
+                <NeosBE:ModalForm
+                    id={'remove-' + passkey.id}
+                    header="LLL:account.passkey.remove"
+                    cancelButtonText="LLL:cancel"
+                    submitButtonIcon="trash"
+                    submitButtonText="LLL:account.passkey.remove"
+                    isDangerous
+                    form.target.action="removePasskey"
+                    form.target.arguments={{passkey: passkey.id}}
+                >
+                    <NeosBE:Translate id="account.passkey.removeConfirm" arguments={[passkey.name]} />
+                </NeosBE:ModalForm>
+            </Neos.Fusion:Loop>
+            <Carbon.SecureBackendLogin:PasskeyButton class="neos-button neos-button-primary" inline mode="register" context="add" optionsUri={passkeyOptionsUri} uri={passkeyUri} />
+        </section>
+        <section class="sbl sbl--module">
+            <header>
+                <h2 class="sbl-flex sbl-items-center sbl-gap-4">
+                    <Carbon.SecureBackendLogin:Icon icon="otp" class="sbl-size-1em" />
+                    LLL:method.app
+                    <Carbon.SecureBackendLogin:StatusBadge @if={hasApp} state="success" content="LLL:status.paired" />
+                </h2>
+            </header>
+            <Neos.Fusion:Fragment @if={hasApp}>
+                <p class="sbl-mt-full sbl-mb-full">LLL:account.app.paired</p>
+                <NeosBE:Button
+                    modal="removeApp"
+                    icon="trash"
+                    content="LLL:account.app.remove"
+                    isDangerous
+                />
+                <NeosBE:ModalForm
+                    id="removeApp"
+                    header="LLL:account.app.remove"
+                    cancelButtonText="LLL:cancel"
+                    submitButtonIcon="trash"
+                    submitButtonText="LLL:account.app.remove"
+                    isDangerous
+                    form.target.action="removeApp"
+                    content="LLL:account.app.removeConfirm"
+                />
+            </Neos.Fusion:Fragment>
+            <Neos.Fusion:Fragment @if={!hasApp}>
+                <Carbon.SecureBackendLogin:PairApp
+                    @if={pairing}
+                    qrCode={pairing.qrCode}
+                    readableSecret={pairing.readableSecret}
+                    accountLabel={pairing.accountLabel}
+                />
+                <Carbon.SecureBackendLogin:StatusBadge
+                    @if={!pairing}
+                    state="warning"
+                    content="LLL:status.notPaired"
+                    first
+                />
+            </Neos.Fusion:Fragment>
+        </section>
+    `
+}

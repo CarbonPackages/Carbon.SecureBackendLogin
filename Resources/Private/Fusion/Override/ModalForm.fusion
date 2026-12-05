@@ -1,0 +1,11 @@
+prototype(NeosBE:ModalForm){
+    isWarning = false
+
+    renderer {
+        prototype(NeosBE:Modal.Footer) {
+            prototype(NeosBE:Button) {
+                isWarning = ${props.isWarning}
+            }
+        }
+    }
+}

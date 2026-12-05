@@ -1,0 +1,40 @@
+prototype(Carbon.SecureBackendLogin:Login.Challenge) < prototype(Neos.Fusion:Component) {
+    id = "sbl-code-challenge"
+    renderer = afx`
+        <p>
+            {I18n.translate('hello.name', null, [String.htmlSpecialChars(props.name)], 'Modules', 'Carbon.SecureBackendLogin')} <br />
+            {I18n.translate('Carbon.SecureBackendLogin:Modules:challenge.greeting')}
+        </p>
+        <section class="sbl-method" id="sbl-passkey" @if={props.hasPasskeys}>
+            <p>{I18n.translate('Carbon.SecureBackendLogin:Modules:challenge.passkey.lead')}</p>
+            <Carbon.SecureBackendLogin:PasskeyButton class="neos-button neos-button-primary sbl-wide" mode="login" optionsUri={props.passkeyOptionsUri} uri={props.passkeyUri} />
+        </section>
+        <p class="sbl-or" @if={props.hasApp && props.hasPasskeys}>{I18n.translate('Carbon.SecureBackendLogin:Modules:challenge.or')}</p>
+        <Neos.Fusion.Form:Form
+            @if={props.hasApp}
+            form.target={props.verifyUri}
+            attributes.autocomplete="off"
+            attributes.class="sbl-method"
+        >
+            <label for={props.id}>{I18n.translate('Carbon.SecureBackendLogin:Modules:pair.enterCode')}</label>
+            <p class="sbl-hint" id="sbl-code-hint">{I18n.translate('Carbon.SecureBackendLogin:Modules:challenge.app.hint')}</p>
+            <Neos.Fusion.Form:Input
+                field.name={props.fieldName}
+                label={I18n.translate('Carbon.SecureBackendLogin:Modules:pair.enterCode')}
+                attributes.id={props.id}
+                attributes.class="sbl-code"
+                attributes.inputmode="numeric"
+                attributes.minlength="6"
+                attributes.maxlength="6"
+                attributes.autocomplete="one-time-code"
+                attributes.required
+                attributes.placeholder="000000"
+                attributes.data-sbl-otp="true"
+                attributes.aria-describedby="sbl-code-hint"
+                attributes.data-sbl-autosubmit="true"
+            />
+            <button type="submit" class="neos-button neos-button-primary">{I18n.translate('Carbon.SecureBackendLogin:Modules:pair.button')}</button>
+        </Neos.Fusion.Form:Form>
+        <Carbon.SecureBackendLogin:SignOut signOutUri={props.signOutUri} />
+    `
+}

@@ -1,0 +1,8 @@
+prototype(Carbon.SecureBackendLogin:Icon) < prototype(Neos.Fusion:Component) {
+    icon = 'passkey'
+    class = null
+
+    renderer = afx`
+        <div class={props.class} data-sbl-icon={props.icon}></div>
+    `
+}

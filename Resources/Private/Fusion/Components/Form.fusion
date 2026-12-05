@@ -1,0 +1,12 @@
+prototype(Carbon.SecureBackendLogin:Components.Form) < prototype(Neos.Fusion:Component) {
+    action = Neos.Fusion:ActionUri
+    class = null
+    confirm = null
+    content = ''
+    renderer = afx`
+        <form method="post" action={props.action} class={props.class} data-confirm={props.confirm}>
+            <input type="hidden" name="__csrfToken" value={Security.csrfToken()} />
+            {props.content}
+        </form>
+    `
+}

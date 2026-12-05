@@ -1,0 +1,20 @@
+prototype(Carbon.SecureBackendLogin:SignOut) < prototype(Neos.Fusion:Component) {
+    signOutUri = false
+    chooseUri = false
+    renderer = afx`
+        <Neos.Fusion.Form:Form
+            @if={props.signOutUri}
+            form.target={props.signOutUri}
+            attributes.class={BEM.modifier('sbl-footer', {choose: !!props.chooseUri})}
+        >
+            <a
+                @if={props.chooseUri}
+                href={props.chooseUri}
+                class="neos-button"
+            >
+                {I18n.translate('Carbon.SecureBackendLogin:Modules:setup.back')}
+            </a>
+            <button type="submit" class="neos-button neos-button-danger">{I18n.translate('Carbon.SecureBackendLogin:Modules:page.signOut')}</button>
+        </Neos.Fusion.Form:Form>
+    `
+}

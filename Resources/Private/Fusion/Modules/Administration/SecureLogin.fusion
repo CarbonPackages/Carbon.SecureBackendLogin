@@ -1,0 +1,139 @@
+prototype(Carbon.SecureBackendLogin:Modules.Administration.SecureLogin) < prototype(NeosBE:Module) {
+    translateContent = true
+    content = afx`
+        <section class="sbl sbl--module">
+            <header>
+                <h2 id="sbl-policy-title" class="sbl-flex sbl-items-center sbl-gap-4">
+                    <span aria-hidden="true" class="sbl-stacked-icon">
+                        <NeosBE:Icon icon="shield"/>
+                        <NeosBE:Icon icon="check"/>
+                    </span>
+                    LLL:users.policy.title
+                </h2>
+            </header>
+
+            <Neos.Fusion.Form:Form form.target.action="updatePolicy" form.data={{policy: policy}} attributes.aria-labelledby="sbl-policy-title">
+                <div class="sbl-cards" role="radiogroup" aria-labelledby="sbl-policy-title">
+                    <Neos.Fusion:Loop items={policies} itemName="option">
+                        <Neos.Fusion.Form:Neos.BackendModule.FieldContainer field.name="policy" attributes.class="sbl-card">
+                            <Neos.Fusion.Form:Radio field.value={option}>
+                                <span class="sbl-card__content">
+                                    <strong>LLL:policy.{option}</strong>
+                                    <span>LLL:policy.{option}.description</span>
+                                </span>
+                            </Neos.Fusion.Form:Radio>
+                        </Neos.Fusion.Form:Neos.BackendModule.FieldContainer>
+                    </Neos.Fusion:Loop>
+                </div>
+                <div class="sbl-mt-full">
+                    <NeosBE:Button isPrimary>LLL:users.policy.save</NeosBE:Button>
+                </div>
+            </Neos.Fusion.Form:Form>
+        </section>
+        <section class="sbl sbl--module">
+            <header>
+                <h2 class="sbl-flex sbl-items-center sbl-gap-4">
+                    <NeosBE:Icon icon="users"/>
+                    LLL:users.list.title
+                    <span class="sbl-count">{total}</span>
+                </h2>
+            </header>
+            <NeosBE:Table>
+                <NeosBE:Table.Head>
+                    <NeosBE:Table.Row>
+                        <NeosBE:Table.Cell>LLL:users.list.name</NeosBE:Table.Cell>
+                        <NeosBE:Table.Cell>LLL:users.list.namename</NeosBE:Table.Cell>
+                        <NeosBE:Table.Cell attributes.colspan="2">LLL:users.list.status</NeosBE:Table.Cell>
+                    </NeosBE:Table.Row>
+                </NeosBE:Table.Head>
+                <NeosBE:Table.Body>
+                    <Neos.Fusion:Loop items={rows} itemName="row">
+                        <NeosBE:Table.Row>
+                            <NeosBE:Table.Cell>
+                                {String.htmlSpecialChars(row.name)}  <Carbon.SecureBackendLogin:StatusBadge @if={row.isMe} state="info" content="LLL:users.list.you" />
+                            </NeosBE:Table.Cell>
+                            <NeosBE:Table.Cell>
+                                {String.htmlSpecialChars(row.username)}
+                            </NeosBE:Table.Cell>
+                            <NeosBE:Table.Cell>
+                                <Neos.Fusion:Fragment @if={row.covered}>
+                                    <Carbon.SecureBackendLogin:StatusBadge state="success">
+                                        LLL:status.paired
+                                    </Carbon.SecureBackendLogin:StatusBadge>
+                                    <Carbon.SecureBackendLogin:StatusBadge @if={row.passkeys}>
+                                        <NeosBE:Icon icon="key"/>
+                                        {row.passkeys}
+                                    </Carbon.SecureBackendLogin:StatusBadge>
+                                    <Carbon.SecureBackendLogin:StatusBadge @if={row.hasApp}>
+                                        <NeosBE:Icon icon="mobile"/>
+                                        LLL:status.app
+                                    </Carbon.SecureBackendLogin:StatusBadge>
+                                </Neos.Fusion:Fragment>
+                                <Carbon.SecureBackendLogin:StatusBadge @if={!row.covered && row.setupRequired} state="error">
+                                    LLL:status.pairingDue
+                                </Carbon.SecureBackendLogin:StatusBadge>
+                                <Carbon.SecureBackendLogin:StatusBadge @if={!row.covered && !row.setupRequired} state="warning">
+                                    LLL:status.notPaired
+                                </Carbon.SecureBackendLogin:StatusBadge>
+                            </NeosBE:Table.Cell>
+                            <NeosBE:Table.Cell @if={row.hasAnything} attributes.class="neos-action">
+                                <div class="neos-pull-right">
+                                    <NeosBE:Button
+                                        modal={'reset-' + row.identifier}
+                                        icon="rotate-left"
+                                        attributes.title="LLL:users.reset"
+                                        attributes.aria-label="LLL:users.reset"
+                                        isWarning
+                                    />
+                                    <NeosBE:Button
+                                        modal={'turnOff-' + row.identifier}
+                                        icon="power-off"
+                                        attributes.title="LLL:users.turnOff"
+                                        attributes.aria-label="LLL:users.turnOff"
+                                        isDangerous
+                                    />
+                                </div>
+                            </NeosBE:Table.Cell>
+                            <NeosBE:Table.Cell @if={!row.hasAnything} />
+                        </NeosBE:Table.Row>
+                    </Neos.Fusion:Loop>
+                </NeosBE:Table.Body>
+            </NeosBE:Table>
+            <Neos.Fusion:Loop items={rows} itemName="row">
+                <NeosBE:ModalForm
+                    @if={row.hasAnything}
+                    id={'reset-' + row.identifier}
+                    header="LLL:users.reset"
+                    cancelButtonText="LLL:cancel"
+                    submitButtonIcon="rotate-left"
+                    submitButtonText="LLL:users.reset"
+                    isWarning
+                    form.target.action="reset"
+                    form.target.arguments={{account: row.identifier}}
+                >
+                    <NeosBE:Translate id="users.resetConfirm" arguments={[row.username]} />
+                </NeosBE:ModalForm>
+                <NeosBE:ModalForm
+                    @if={row.hasAnything}
+                    id={'turnOff-' + row.identifier}
+                    header="LLL:users.turnOff"
+                    cancelButtonText="LLL:cancel"
+                    submitButtonIcon="power-off"
+                    submitButtonText="LLL:users.turnOff"
+                    isDangerous
+                    form.target.action="turnOff"
+                    form.target.arguments={{account: row.identifier}}
+                >
+                    <NeosBE:Translate id="users.turnOffConfirm" arguments={[row.username]} />
+                </NeosBE:ModalForm>
+            </Neos.Fusion:Loop>
+            <dl class="sbl-legend">
+                <dt><NeosBE:Icon icon="rotate-left"/> LLL:users.reset</dt>
+                <dd>LLL:users.legend.reset</dd>
+                <dt><NeosBE:Icon icon="power-off"/> LLL:users.turnOff</dt>
+                <dd>LLL:users.legend.turnOff</dd>
+            </dl>
+        </section>
+
+    `
+}

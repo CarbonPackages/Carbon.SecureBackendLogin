@@ -1,0 +1,46 @@
+Carbon:
+  SecureBackendLogin:
+    loginFiles:
+      stylesheets:
+        - 'resource://Carbon.SecureBackendLogin/Public/Login.css'
+        - 'resource://Carbon.SecureBackendLogin/Public/Shared.css'
+        - 'resource://Carbon.SecureBackendLogin/Public/Main.svelte.css'
+      javascript:
+        - 'resource://Carbon.SecureBackendLogin/Public/Main.js'
+
+  InjectJavascriptOnLoginPage:
+    javascript:
+      Carbon.SecureBackendLogin:
+        resource: 'resource://Carbon.SecureBackendLogin/Public/Main.js'
+
+Neos:
+  Neos:
+    userInterface:
+      backendLoginForm:
+        stylesheets:
+          'Carbon.SecureBackendLogin.Svelte': 'resource://Carbon.SecureBackendLogin/Public/Main.svelte.css'
+    modules:
+      administration:
+        submodules:
+          secureLogin:
+            additionalResources:
+              styleSheets:
+                - 'resource://Wwwision.Neos.ModuleComponents/Public/Styles/module.css'
+                - 'resource://Carbon.SecureBackendLogin/Public/Module.css'
+                - 'resource://Carbon.SecureBackendLogin/Public/Shared.css'
+      user:
+        submodules:
+          usersettings:
+            additionalResources:
+              javaScripts:
+                - 'resource://Carbon.SecureBackendLogin/Public/UserSettings.js'
+          secureLogin:
+            additionalResources:
+              styleSheets:
+                - 'resource://Wwwision.Neos.ModuleComponents/Public/Styles/module.css'
+                - 'resource://Carbon.SecureBackendLogin/Public/Module.css'
+                - 'resource://Carbon.SecureBackendLogin/Public/Shared.css'
+                - 'resource://Carbon.SecureBackendLogin/Public/Main.svelte.css'
+              javaScripts:
+                - 'resource://Wwwision.Neos.ModuleComponents/Public/Scripts/module.js'
+                - 'resource://Carbon.SecureBackendLogin/Public/Main.js'

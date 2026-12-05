@@ -1,0 +1,31 @@
+// Modules
+Carbon.SecureBackendLogin.Module.AccountController.index = Carbon.SecureBackendLogin:Modules.User.SecureLogin
+Carbon.SecureBackendLogin.Module.UsersController.index = Carbon.SecureBackendLogin:Modules.Administration.SecureLogin
+
+// Login
+Carbon.SecureBackendLogin.ChallengeController.index = Carbon.SecureBackendLogin:Login.Page {
+    title = ${I18n.translate('Carbon.SecureBackendLogin:Modules:challenge.title')}
+    content = Carbon.SecureBackendLogin:Login.Challenge {
+        name = ${name}
+        hasApp = ${hasApp}
+        hasPasskeys = ${hasPasskeys}
+        verifyUri = ${verifyUri}
+        passkeyOptionsUri = ${passkeyOptionsUri}
+        passkeyUri = ${passkeyUri}
+        signOutUri = ${signOutUri}
+    }
+}
+
+// Setup
+Carbon.SecureBackendLogin.SetupController.index = Carbon.SecureBackendLogin:Login.Page {
+    title = ${I18n.translate('Carbon.SecureBackendLogin:Modules:setup.title')}
+    wide = true
+    heading = Neos.Fusion:Match {
+        @process.translate = ${I18n.translate('Carbon.SecureBackendLogin:Modules:' + value)}
+        @subject = ${method}
+        @default = 'setup.title'
+        passkey = 'method.passkey'
+        app = 'method.app'
+    }
+    content = Carbon.SecureBackendLogin:Login.Setup
+}

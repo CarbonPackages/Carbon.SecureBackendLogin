@@ -1,0 +1,162 @@
+.sbl {
+  --spacing: 0.25rem;
+
+  & strong {
+    font-weight: bold;
+  }
+}
+
+.sbl kbd {
+    --color: var(--grayDarker);
+    --opacity: 0.5;
+    --size: 0.85em;
+    background-color: alpha(from var(--color) / var(--opacity));
+    border-radius: 3px;
+    padding: .1em .3em;
+    line-height: 1.4;
+    display: inline-block;
+    margin-left: var(--spacing-Half);
+    box-shadow: 2px 2px 2px 0px alpha(from var(--color) / var(--opacity));
+    font-family: var(--fontsCopy-Family), sans-serif;
+    font-size: var(--size);
+    translate: 0 calc((1em - var(--size)) / -2);
+}
+
+.sbl .neos-button:hover kbd {
+  --color: #fff;
+  --opacity: 0.1;
+}
+
+.sbl-flex {
+  display: flex;
+}
+
+.sbl-size-1em {
+  width: 1em;
+  height: 1em;
+}
+
+.sbl-items-center {
+    align-items: center;
+}
+
+.sbl-gap-4 {
+    gap: calc(var(--spacing) * 4);
+}
+
+.sbl-mt-full {
+  margin-top: var(--spacing-Full);
+}
+
+.sbl-mb-full {
+  margin-bottom: var(--spacing-Full);
+}
+
+.sbl-whitespace-nowrap {
+  white-space: nowrap;
+}
+
+.sbl-text-left {
+  text-align: left;
+}
+
+[hidden] {
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+[hidden="hidden"] {
+  display: none !important;
+}
+
+.sbl-pair {
+  margin: 0;
+  padding: 0;
+
+  & li {
+      margin-bottom: 1rem;
+  }
+}
+
+.sbl-qr {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: .75rem 0;
+    padding: 8px;
+    background: #fff;
+    box-sizing: border-box;
+    border-radius: 8px;
+}
+
+.sbl-secret-row {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  line-height: 1;
+
+  & > :first-child {
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+  }
+
+  & > :last-child {
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+  }
+}
+
+.sbl-secret {
+    display: inline-flex;
+    margin-top: 0;
+    padding: 0 0.5rem;
+    overflow-wrap: anywhere;
+    background: rgba(0, 0, 0, .5);
+    color: #fff;
+    user-select: all;
+    min-height: 40px;
+    align-items: center;
+    font-family: monospace;
+    min-width: 0;
+    font-size: 16px;
+    align-items: center;
+}
+
+.sbl-manual {
+    interpolate-size: allow-keywords;
+    transition: height 500ms ease;
+
+    &::details-content {
+        display: block;
+        height: 0;
+        overflow: hidden;
+        transition-property: height, content-visibility;
+        transition-duration: 0.5s;
+        transition-behavior: allow-discrete;
+    }
+
+    &[open]::details-content {
+        height: auto;
+
+        @supports (height: calc-size(auto, size)) {
+            height: calc-size(auto, size);
+        }
+    }
+
+    & summary {
+        cursor: pointer;
+        opacity: 0.6;
+
+        + * {
+            padding-top: calc(var(--spacing) * 4);
+        }
+    }
+
+  & p {
+    margin: 0;
+  }
+
+  > :last-child {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+}

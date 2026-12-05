@@ -1,0 +1,44 @@
+Carbon:
+  SecureBackendLogin:
+    # Who has to use a second factor until somebody changes it in the backend
+    # (Administration → Secure Login) or with ./flow securelogin:policy. Once
+    # it has been changed there, the stored value wins and this one is no
+    # longer read.
+    #   required: every backend user pairs a passkey or an authenticator app;
+    #             until they do, they only reach the setup page,
+    #   optional: each user decides in their own settings,
+    #   disabled: nobody is asked; anything paired is kept.
+    defaultPolicy: optional
+
+    # The authentication providers whose users are asked for a second factor
+    # and may sign in with a passkey. Neos signs editors in through
+    # 'Neos.Neos:Backend'.
+    authenticationProviders:
+      - 'Neos.Neos:Backend'
+
+    totp:
+      # The account label in Google Authenticator, 1Password, Aegis and the
+      # rest. Empty: the host name of the site.
+      issuer: ''
+      # How many 30-second steps either side of now a code is still accepted.
+      # 1 is half a minute of drift. Higher values make guessing easier.
+      window: 1
+
+    passkeys:
+      enabled: true
+      # Whether a passkey may replace the password entirely, with the
+      # "Sign in with a passkey" button on the login page.
+      passwordlessLogin: true
+      # What the phone or laptop calls this site when it creates a passkey.
+      # Empty: the host name of the site.
+      name: ''
+      # The domain passkeys are bound to (the WebAuthn relying party id), e.g.
+      # example.com. Empty: the host of the request. Changing it makes every
+      # paired passkey stop working, so set it before anybody pairs one if the
+      # backend is reached under more than one host name.
+      domain: ''
+
+    # Wrong codes allowed in one sign-in. After the last one the session ends
+    # and the password has to be typed again, so guessing costs a password
+    # for every few codes.
+    maximumAttempts: 5

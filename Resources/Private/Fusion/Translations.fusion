@@ -1,0 +1,18 @@
+prototype(Carbon.SecureBackendLogin:TranslationConfiguration) < prototype(Neos.Fusion:Component) {
+    renderer = afx`
+        <div hidden="hidden" data-sbl-translations="true"
+            data-uri={String.trim(String.toString(BaseUri.getConfiguredBaseUriOrFallbackToCurrentRequest(request.httpRequest)), '/') + '/neos/secure-login/translations'}
+            data-language={I18n.translate('Carbon.SecureBackendLogin:Modules:page.language')}
+            data-error={I18n.translate('Carbon.SecureBackendLogin:Modules:error.generic')}></div>
+    `
+}
+
+prototype(Carbon.SecureBackendLogin:InjectTranslations) < prototype(Neos.Fusion:Component) {
+    markup = ${value}
+    @private.configuration = Carbon.SecureBackendLogin:TranslationConfiguration
+    renderer = ${String.replace(props.markup, '</body>', private.configuration + '</body>')}
+}
+
+prototype(Neos.Neos:View.Login) {
+    renderer.content.renderer.@process.secureLoginTranslations = Carbon.SecureBackendLogin:InjectTranslations
+}

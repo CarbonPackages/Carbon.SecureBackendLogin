@@ -1,0 +1,53 @@
+#
+# Neos denies every controller action that no privilege grants
+# (Neos.Neos:AllControllerActions), so each of ours is named here.
+#
+# The pages between the password and the backend are open to any signed-in
+# user: they are how the second factor is given. Whether the person may be on
+# them right now is decided in the controllers, which ask the same Guard as
+# the middleware. The passwordless sign-in is open to everybody: nobody is
+# signed in yet, and a valid signature is the whole point.
+#
+privilegeTargets:
+  'Neos\Flow\Security\Authorization\Privilege\Method\MethodPrivilege':
+    'Carbon.SecureBackendLogin:Translations':
+      label: 'Load secure login translations'
+      matcher: 'method(Carbon\SecureBackendLogin\Controller\TranslationController->indexAction())'
+
+    'Carbon.SecureBackendLogin:PasskeyLogin':
+      label: 'Sign in with a passkey instead of a password'
+      matcher: 'method(Carbon\SecureBackendLogin\Controller\LoginController->.*Action())'
+
+    'Carbon.SecureBackendLogin:SecondFactor':
+      label: 'Pair and answer a second factor'
+      matcher: 'method(Carbon\SecureBackendLogin\Controller\(Challenge|Setup|AccountPasskey)Controller->.*Action())'
+
+    'Carbon.SecureBackendLogin:Module.Account':
+      label: 'Manage your own passkeys and authenticator app'
+      matcher: 'method(Carbon\SecureBackendLogin\Controller\Module\AccountController->.*Action())'
+
+    'Carbon.SecureBackendLogin:Module.Users':
+      label: "Set the two-factor policy and reset other users' second factor"
+      matcher: 'method(Carbon\SecureBackendLogin\Controller\(Module\UsersController|ManageController)->.*Action())'
+
+roles:
+  'Neos.Flow:Everybody':
+    privileges:
+      - privilegeTarget: 'Carbon.SecureBackendLogin:Translations'
+        permission: GRANT
+      - privilegeTarget: 'Carbon.SecureBackendLogin:PasskeyLogin'
+        permission: GRANT
+
+  # Everybody who can sign in manages their own second factor, whatever else
+  # their roles allow: a user manager without editing rights needs one too.
+  'Neos.Flow:AuthenticatedUser':
+    privileges:
+      - privilegeTarget: 'Carbon.SecureBackendLogin:SecondFactor'
+        permission: GRANT
+      - privilegeTarget: 'Carbon.SecureBackendLogin:Module.Account'
+        permission: GRANT
+
+  'Neos.Neos:Administrator':
+    privileges:
+      - privilegeTarget: 'Carbon.SecureBackendLogin:Module.Users'
+        permission: GRANT

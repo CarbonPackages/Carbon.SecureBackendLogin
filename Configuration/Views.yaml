@@ -1,0 +1,12 @@
+- requestFilter: 'isPackage("Carbon.SecureBackendLogin") && (isController("Challenge") || isController("Setup") || isController("Module\Account") || isController("Module\Users")) && isAction("index") && isFormat("html")'
+  viewObjectName: 'Neos\Fusion\View\FusionView'
+  options:
+    fusionPathPatterns:
+      - 'resource://Carbon.SecureBackendLogin/Private/Fusion'
+
+- requestFilter: 'isPackage("Neos.Neos") && isController("Login") && isAction("index") && isFormat("html")'
+  options:
+    fusionPathPatterns:
+      - 'resource://Neos.Neos/Private/Fusion/Backend'
+      - 'resource://Carbon.InjectJavascriptOnLoginPage/Private/Fusion'
+      - 'resource://Carbon.SecureBackendLogin/Private/Fusion'

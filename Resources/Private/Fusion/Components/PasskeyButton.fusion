@@ -1,0 +1,15 @@
+prototype(Carbon.SecureBackendLogin:PasskeyButton) < prototype(Neos.Fusion:Component) {
+    inline = false
+    class = null
+    mode = null
+    optionsUri = null
+    uri = null
+    context = null
+
+    renderer = afx`
+        <div hidden="hidden" class={props.class} data-sbl-passkey={props.mode}
+            data-options-uri={props.optionsUri} data-uri={props.uri} data-csrf={Security.csrfToken()}
+            data-inline={props.inline}
+            data-context={props.context}></div>
+    `
+}

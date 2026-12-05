@@ -1,0 +1,30 @@
+{
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "build:css": "lightningcss --minify --bundle Resources/Private/Assets/*.css --output-dir Resources/Public",
+    "watch:css": "chokidar 'Resources/Private/Assets/**/*.css' --initial -c 'pnpm run build:css'",
+    "build:js": "node build.mjs",
+    "watch:js": "node build.mjs --watch",
+    "build": "concurrently -r 'pnpm:build:*'",
+    "watch": "concurrently -r 'pnpm:watch:*'",
+    "format": "prettier --write '**/*.{php,ts,svelte,yaml,yml}'",
+    "format:check": "prettier --check '**/*.{php,ts,svelte,yaml,yml}'",
+    "pipeline": "pnpm install; pnpm run build"
+  },
+  "dependencies": {
+    "chokidar-cli": "^3.0.0",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "esbuild-svelte": "^0.9.5",
+    "lightningcss-cli": "^1.33.0",
+    "svelte": "^5.60.0",
+    "svelte-preprocess": "^6.0.6",
+    "webauthn-polyfills": "^0.1.7"
+  },
+  "devDependencies": {
+    "@prettier/plugin-php": "^0.26.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-svelte": "^4.2.0"
+  }
+}

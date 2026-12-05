@@ -1,0 +1,59 @@
+prototype(Carbon.SecureBackendLogin:PairApp) < prototype(Neos.Fusion:Component) {
+    actionUri = null
+    action = 'pairApp'
+    fieldName = 'code'
+    id = ${'sbl-pair-' + this.fieldName}
+
+    @if.set = ${this.action}
+
+    @private.actionUri = Neos.Fusion:Case {
+        uri {
+            condition = ${props.actionUri}
+            renderer = ${props.actionUri}
+        }
+        action {
+            condition = ${props.action}
+            renderer = Neos.Fusion:ActionUri {
+                action = ${props.action}
+            }
+        }
+    }
+
+    renderer = afx`
+        <ol class="sbl-pair" @if={private.actionUri}>
+            <li>{I18n.translate('Carbon.SecureBackendLogin:Modules:pair.install')}</li>
+            <li>
+                {I18n.translate('Carbon.SecureBackendLogin:Modules:pair.scan')}
+                <img class="sbl-qr" src={props.qrCode} width="200" height="200" alt={I18n.translate('Carbon.SecureBackendLogin:Modules:pair.qrAlt')} />
+                <details class="sbl-manual">
+                    <summary>{I18n.translate('Carbon.SecureBackendLogin:Modules:pair.cannotScan')}</summary>
+                    <p>{I18n.translate('pair.typeKey', null, [String.htmlSpecialChars(props.accountLabel)], 'Modules', 'Carbon.SecureBackendLogin')}</p>
+                    <div class="sbl-secret-row">
+                        <code class="sbl-secret" data-sbl-copy-secret="true">{props.readableSecret}</code>
+                    </div>
+                </details>
+            </li>
+            <li>
+                <Neos.Fusion.Form:Form
+                    form.target={private.actionUri}
+                    attributes.autocomplete="off"
+                >
+                    <label for={props.id}>{I18n.translate('Carbon.SecureBackendLogin:Modules:pair.enterCode')}</label>
+                    <Neos.Fusion.Form:Input
+                        field.name={props.fieldName}
+                        attributes.id={props.id}
+                        attributes.class="sbl-code"
+                        attributes.inputmode="numeric"
+                        attributes.minlength="6"
+                        attributes.maxlength="6"
+                        attributes.autocomplete="one-time-code"
+                        attributes.required
+                        attributes.placeholder="000000"
+                        attributes.data-sbl-otp="true"
+                    />
+                    <button type="submit" class="neos-button neos-button-primary">{I18n.translate('Carbon.SecureBackendLogin:Modules:pair.button')}</button>
+                </Neos.Fusion.Form:Form>
+            </li>
+        </ol>
+    `
+}

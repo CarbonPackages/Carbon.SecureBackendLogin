@@ -1,0 +1,194 @@
+.neos .sbl .neos-button {
+    width: 100%;
+    min-height: 40px;
+    margin-top: .5rem;
+    border: 0;
+    border-radius: 0;
+    background: #323232;
+    color: #fff;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.sbl-footer.sbl-footer {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    gap: 16px;
+
+    & .neos-button.neos-button {
+        width: auto;
+        background: transparent;
+        color: #000;
+        border: 1px solid currentColor;
+
+        &:is(:hover, &:focus) {
+            background: var(--color);
+            border-color: var(--color);
+            color: #fff;
+        }
+    }
+}
+
+.sbl-footer--choose {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.neos .sbl .neos-button {
+    --color: #323232;
+    box-sizing: border-box;
+    background: var(--color);
+}
+
+.neos .sbl .neos-button-primary {
+    --color: #00adee;
+}
+
+.neos .sbl .neos-button-danger {
+    --color: #ff460d;
+}
+
+.neos-login-main {
+    & .sbl-pair {
+        list-style: none;
+    }
+
+    & .sbl-qr {
+        margin-inline: auto;
+    }
+
+    & :is(.sbl-otp, .sbl-secret-row) {
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.neos.neos .neos-login-box .neos-login-heading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #000;
+}
+
+.sbl {
+    color: #000;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.sbl-text-shadow {
+    text-shadow: 1px 1px 10px rgba(255, 255, 255, 0.5);
+}
+
+.neos.neos .sbl-setup-box {
+    width: 580px;
+}
+
+.sbl-method {
+    margin: 1rem 0;
+}
+
+.sbl label {
+    display: block;
+    margin-bottom: .5rem;
+}
+
+.sbl-or {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.sbl-hint {
+    font-size: .85rem;
+}
+
+.sbl-message {
+    margin-bottom: 1rem;
+    padding: .5rem .75rem;
+    background: #00b5ff;
+    color: #fff;
+}
+
+.sbl-message--error {
+    background: #ff460d;
+}
+
+.sbl-choices {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    margin-block: 1.5rem;
+}
+
+.neos .sbl a.sbl-choice {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: 1rem;
+    background: rgba(20, 20, 20, .7);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    overflow: clip;
+}
+
+.neos .sbl a.sbl-choice:hover,
+.neos .sbl a.sbl-choice:focus-visible {
+    background: #00b5ff;
+
+    & .sbl-choice-arrow {
+        translate: 5px 0;
+    }
+}
+
+.sbl-choice:has(.sbl-badge) {
+    position: relative;
+
+    & .sbl-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+}
+
+.sbl-choice-icon {
+    flex: 0 0 44px;
+    padding: 0 10px;
+}
+
+.sbl-choice-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.sbl-choice-title {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    gap: 0.5em;
+    text-wrap: balance;
+}
+
+.sbl-choice-text {
+    display: block;
+    font-size: .85rem;
+    text-align: left;
+    text-wrap: balance;
+}
+
+.sbl-badge {
+    display: inline-block;
+    padding: .05rem .4rem;
+    background: #00b5ff;
+    font-size: .7rem;
+}
+
+.sbl-choice-arrow {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    transition: translate 0.3s ease;
+}
